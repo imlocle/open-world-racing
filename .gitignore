@@ -1,0 +1,39 @@
+# Godot caches and per-machine export settings
+.godot/
+.import/
+export_credentials.cfg
+game/override.cfg
+
+# Native outputs
+/build/
+/dist/
+/native/build/
+/native/.sconsign.dblite
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.dSYM/
+*.o
+*.obj
+*.dylib
+*.so
+*.dll
+*.pdb
+
+# Local assets, tools and OS files
+.DS_Store
+*.blend[0-9]*
+*.tmp
+*.swp
+*~
+__pycache__/
+.venv/
+.pytest_cache/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.mobileprovision

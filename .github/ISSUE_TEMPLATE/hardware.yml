@@ -1,0 +1,17 @@
+name: "Hardware compatibility report"
+description: "Report controls or steering output behavior."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Device and OS"
+      description: "Include model, OS build, connection path and device mode."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Input and torque observations"
+      description: "List controls tested and distinguish input, gamepad rumble, and steering torque."
+    validations:
+      required: true

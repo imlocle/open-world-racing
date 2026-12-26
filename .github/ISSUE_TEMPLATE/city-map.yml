@@ -1,0 +1,17 @@
+name: "City or map contribution"
+description: "Propose an original district, city or route."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Location and routes"
+      description: "Describe fictional geography, navigation and intended uses."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Provenance and performance"
+      description: "Provide rights, route tests, performance evidence and known gaps."
+    validations:
+      required: true

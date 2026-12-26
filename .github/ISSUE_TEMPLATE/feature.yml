@@ -1,0 +1,17 @@
+name: "Feature request"
+description: "Propose a focused design or engineering change."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Scenario and motivation"
+      description: "Describe how the player or contributor would use this."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Proposed scope"
+      description: "Explain alternatives, relevant roadmap phase and acceptance evidence."
+    validations:
+      required: true

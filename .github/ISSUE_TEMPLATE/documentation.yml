@@ -1,0 +1,17 @@
+name: "Documentation improvement"
+description: "Identify a specific documentation improvement."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Page and current problem"
+      description: "Link the relevant page and explain the gap."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Suggested correction"
+      description: "Describe intended wording, source or verification."
+    validations:
+      required: true

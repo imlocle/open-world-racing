@@ -1,0 +1,17 @@
+name: "Vehicle contribution"
+description: "Propose an original vehicle or configuration."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Vehicle and physical data"
+      description: "Describe originality, drivetrain and test data."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Provenance and readiness"
+      description: "Provide author, rights, source data and validation evidence."
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+name: "Bug report"
+description: "Report unexpected behavior."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Build and environment"
+      description: "Include revision, macOS, renderer and relevant settings."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Reproduction and expected result"
+      description: "List steps, observed result and what you expected."
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.exr binary
+*.wav binary
+*.ogg binary
+*.flac binary
+*.ttf binary
+*.otf binary
+*.icns binary
+*.dylib binary

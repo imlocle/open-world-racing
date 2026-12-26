@@ -1,0 +1,17 @@
+name: "Vehicle physics issue"
+description: "Report handling, simulation or calibration discrepancies."
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: "Vehicle and test setup"
+      description: "Include fixture, tune, controller and physics tick."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Drive evidence"
+      description: "Include a reproducible input trace, measured values and expected behavior."
+    validations:
+      required: true

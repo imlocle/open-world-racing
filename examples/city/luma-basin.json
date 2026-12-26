@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "city",
+  "id": "luma:city/luma-basin",
+  "version": "0.1.0",
+  "name": "Luma Basin",
+  "illustrative": true,
+  "metadata": {
+    "author": "open-world-racing project",
+    "provenance": "Original fictional specification example authored for Phase 0.",
+    "license_status": "pending",
+    "attribution": "open-world-racing Phase 0 illustrative example"
+  },
+  "package_id": "luma:package/luma-basin",
+  "game_versions": {
+    "min_inclusive": "0.1.0",
+    "max_exclusive": "0.2.0"
+  },
+  "dependencies": [
+    {
+      "package_id": "common:package/desert-surfaces",
+      "versions": {
+        "min_inclusive": "0.1.0",
+        "max_exclusive": "0.2.0"
+      },
+      "optional": false
+    }
+  ],
+  "geography": {
+    "region_label": "Fictional southwestern desert basin",
+    "origin_description": "Relay Ward garage forecourt, local meter coordinates.",
+    "bounds_x_m": [
+      -360,
+      520
+    ],
+    "bounds_z_m": [
+      -640,
+      300
+    ],
+    "inspirations": [
+      "Las Vegas industrial edges and surrounding Nevada desert"
+    ]
+  },
+  "districts": [
+    {
+      "id": "luma:district/relay-ward",
+      "name": "Relay Ward",
+      "road_graph_asset_id": "luma:asset/relay-road-graph",
+      "garage_ids": [
+        "luma:garage/relay-forecourt"
+      ],
+      "spawn_anchor_ids": [
+        "luma:spawn/relay-entry"
+      ]
+    }
+  ],
+  "asset_entries": [
+    {
+      "id": "luma:asset/relay-road-graph",
+      "relative_path": "assets/relay-road-graph.json",
+      "metadata": {
+        "author": "open-world-racing project",
+        "provenance": "Original fictional specification example authored for Phase 0.",
+        "license_status": "pending",
+        "attribution": "open-world-racing Phase 0 illustrative example"
+      }
+    }
+  ],
+  "definition_ids": [
+    "luma:district/relay-ward",
+    "luma:event/yard-sprint"
+  ],
+  "entry_spawn_id": "luma:spawn/relay-entry"
+}

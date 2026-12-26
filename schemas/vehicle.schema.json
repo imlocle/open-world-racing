@@ -1,0 +1,316 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Illustrative vehicle definition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "vehicle"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:vehicle/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 32
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "$ref": "#/definitions/metadata"
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "class_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:class/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "drivetrain": {
+      "enum": [
+        "fwd",
+        "rwd",
+        "awd"
+      ]
+    },
+    "starter_price_credits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "physical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "minimum": 200,
+          "maximum": 5000
+        },
+        "wheelbase_m": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "track_front_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3
+        },
+        "track_rear_m": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3
+        },
+        "static_front_weight_fraction": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 0.9
+        },
+        "center_of_mass_height_m": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 2
+        }
+      },
+      "required": [
+        "mass_kg",
+        "wheelbase_m",
+        "track_front_m",
+        "track_rear_m",
+        "static_front_weight_fraction",
+        "center_of_mass_height_m"
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aspiration": {
+          "enum": [
+            "naturally-aspirated",
+            "turbocharged",
+            "supercharged"
+          ]
+        },
+        "displacement_m3": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.02
+        },
+        "idle_rpm": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 4000
+        },
+        "redline_rpm": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 20000
+        },
+        "torque_curve": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rpm": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "torque_nm": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 3000
+              }
+            },
+            "required": [
+              "rpm",
+              "torque_nm"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 50
+        }
+      },
+      "required": [
+        "aspiration",
+        "displacement_m3",
+        "idle_rpm",
+        "redline_rpm",
+        "torque_curve"
+      ]
+    },
+    "transmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "manual",
+            "automatic",
+            "sequential"
+          ]
+        },
+        "forward_gear_ratios": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 12
+          },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "reverse_gear_ratio": {
+          "type": "number",
+          "minimum": -12,
+          "maximum": -0.1
+        },
+        "final_drive_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 12
+        }
+      },
+      "required": [
+        "type",
+        "forward_gear_ratios",
+        "reverse_gear_ratio",
+        "final_drive_ratio"
+      ]
+    },
+    "factory_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:slot/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:part/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "slot_id",
+          "part_id"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:asset/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "illustrative",
+    "metadata",
+    "manufacturer",
+    "class_id",
+    "drivetrain",
+    "starter_price_credits",
+    "physical",
+    "engine",
+    "transmission",
+    "factory_components",
+    "asset_ids"
+  ],
+  "definitions": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "license_status": {
+          "enum": [
+            "pending",
+            "declared"
+          ]
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "author",
+        "provenance",
+        "license_status",
+        "attribution"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "license_status": {
+                "const": "declared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "license_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "license_id"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

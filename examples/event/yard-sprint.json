@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "event",
+  "id": "luma:event/yard-sprint",
+  "version": "0.1.0",
+  "name": "Yard Lights Sprint",
+  "illustrative": true,
+  "metadata": {
+    "author": "open-world-racing project",
+    "provenance": "Original fictional specification example authored for Phase 0.",
+    "license_status": "pending",
+    "attribution": "open-world-racing Phase 0 illustrative example"
+  },
+  "ruleset": "sprint",
+  "offer_type": "spontaneous",
+  "district_id": "luma:district/relay-ward",
+  "route_id": "luma:route/yard-connector",
+  "rival_ids": [
+    "luma:character/rowan-sato"
+  ],
+  "checkpoint_ids": [
+    "luma:checkpoint/yard-start",
+    "luma:checkpoint/overpass",
+    "luma:checkpoint/yard-finish"
+  ],
+  "laps": 1,
+  "eligibility": {
+    "class_ids": [
+      "luma:class/starter"
+    ],
+    "minimum_regional_reputation": 0,
+    "local_time_start_min": 1200,
+    "local_time_end_min": 240,
+    "crosses_midnight": true,
+    "requires_free_roam": true
+  },
+  "cooldown_game_s": 1800,
+  "entry_fee_credits": 0,
+  "rewards_by_placement": [
+    {
+      "placement": 1,
+      "credits": 260,
+      "reputation": 12
+    },
+    {
+      "placement": 2,
+      "credits": 90,
+      "reputation": 4
+    }
+  ],
+  "choices": {
+    "offer_timeout_s": 15,
+    "can_decline": true,
+    "can_abandon": true
+  }
+}

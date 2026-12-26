@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Illustrative part definition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "part"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:part/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 32
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "$ref": "#/definitions/metadata"
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "category": {
+      "enum": [
+        "engine",
+        "drivetrain",
+        "handling",
+        "brakes",
+        "aero",
+        "visual"
+      ]
+    },
+    "slot_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:slot/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "price_credits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vehicle_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:vehicle/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "drivetrains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fwd",
+              "rwd",
+              "awd"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "vehicle_ids",
+        "drivetrains"
+      ]
+    },
+    "installation_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:part/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:part/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "physical_properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "mass_kg"
+      ]
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "enum": [
+              "engine.torque_curve",
+              "engine.throttle_time_constant_s"
+            ]
+          },
+          "operation": {
+            "enum": [
+              "multiply"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          }
+        },
+        "required": [
+          "target",
+          "operation",
+          "value"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "tuning_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "parameter": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "min": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "max": {
+            "type": "number",
+            "minimum": -10000,
+            "maximum": 10000
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "parameter",
+          "min",
+          "max",
+          "unit"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:asset/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "illustrative",
+    "metadata",
+    "manufacturer",
+    "category",
+    "slot_id",
+    "price_credits",
+    "compatibility",
+    "installation_requirements",
+    "dependencies",
+    "conflicts",
+    "physical_properties",
+    "effects",
+    "tuning_parameters",
+    "asset_ids"
+  ],
+  "definitions": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "license_status": {
+          "enum": [
+            "pending",
+            "declared"
+          ]
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "author",
+        "provenance",
+        "license_status",
+        "attribution"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "license_status": {
+                "const": "declared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "license_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "license_id"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Illustrative event definition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "event"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:event/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 32
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "$ref": "#/definitions/metadata"
+    },
+    "ruleset": {
+      "enum": [
+        "sprint",
+        "circuit"
+      ]
+    },
+    "offer_type": {
+      "enum": [
+        "spontaneous",
+        "staged"
+      ]
+    },
+    "district_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:district/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "route_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:route/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "rival_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:character/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "checkpoint_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:checkpoint/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 2,
+      "maxItems": 64
+    },
+    "laps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "class_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:class/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "minimum_regional_reputation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "local_time_start_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1439
+        },
+        "local_time_end_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1439
+        },
+        "crosses_midnight": {
+          "type": "boolean"
+        },
+        "requires_free_roam": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "class_ids",
+        "minimum_regional_reputation",
+        "local_time_start_min",
+        "local_time_end_min",
+        "crosses_midnight",
+        "requires_free_roam"
+      ]
+    },
+    "cooldown_game_s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 604800
+    },
+    "entry_fee_credits": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "rewards_by_placement": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "placement": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "credits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "reputation": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "placement",
+          "credits",
+          "reputation"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "offer_timeout_s": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "can_decline": {
+          "type": "boolean"
+        },
+        "can_abandon": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "offer_timeout_s",
+        "can_decline",
+        "can_abandon"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "illustrative",
+    "metadata",
+    "ruleset",
+    "offer_type",
+    "district_id",
+    "route_id",
+    "rival_ids",
+    "checkpoint_ids",
+    "laps",
+    "eligibility",
+    "cooldown_game_s",
+    "entry_fee_credits",
+    "rewards_by_placement",
+    "choices"
+  ],
+  "definitions": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "license_status": {
+          "enum": [
+            "pending",
+            "declared"
+          ]
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "author",
+        "provenance",
+        "license_status",
+        "attribution"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "license_status": {
+                "const": "declared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "license_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "license_id"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

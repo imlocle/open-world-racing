@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "vehicle",
+  "id": "luma:vehicle/veyr-nilo",
+  "version": "0.1.0",
+  "name": "Veyr Nilo",
+  "illustrative": true,
+  "metadata": {
+    "author": "open-world-racing project",
+    "provenance": "Original fictional specification example authored for Phase 0.",
+    "license_status": "pending",
+    "attribution": "open-world-racing Phase 0 illustrative example"
+  },
+  "manufacturer": "Veyr Motorworks",
+  "class_id": "luma:class/starter",
+  "drivetrain": "fwd",
+  "starter_price_credits": 3600,
+  "physical": {
+    "mass_kg": 1080,
+    "wheelbase_m": 2.45,
+    "track_front_m": 1.46,
+    "track_rear_m": 1.44,
+    "static_front_weight_fraction": 0.61,
+    "center_of_mass_height_m": 0.51
+  },
+  "engine": {
+    "aspiration": "naturally-aspirated",
+    "displacement_m3": 0.00155,
+    "idle_rpm": 780,
+    "redline_rpm": 6500,
+    "torque_curve": [
+      {
+        "rpm": 780,
+        "torque_nm": 62
+      },
+      {
+        "rpm": 2800,
+        "torque_nm": 111
+      },
+      {
+        "rpm": 4300,
+        "torque_nm": 132
+      },
+      {
+        "rpm": 6500,
+        "torque_nm": 98
+      }
+    ]
+  },
+  "transmission": {
+    "type": "manual",
+    "forward_gear_ratios": [
+      3.53,
+      1.91,
+      1.28,
+      0.97,
+      0.79
+    ],
+    "reverse_gear_ratio": -3.21,
+    "final_drive_ratio": 4.12
+  },
+  "factory_components": [
+    {
+      "slot_id": "luma:slot/intake",
+      "part_id": "luma:part/nilo-stock-intake"
+    }
+  ],
+  "asset_ids": [
+    "luma:asset/nilo-body",
+    "luma:asset/nilo-cockpit"
+  ]
+}

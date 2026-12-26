@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "part",
+  "id": "luma:part/serein-intake",
+  "version": "0.1.0",
+  "name": "Serein Flow Intake",
+  "illustrative": true,
+  "metadata": {
+    "author": "open-world-racing project",
+    "provenance": "Original fictional specification example authored for Phase 0.",
+    "license_status": "pending",
+    "attribution": "open-world-racing Phase 0 illustrative example"
+  },
+  "manufacturer": "Serein Fabrication",
+  "category": "engine",
+  "slot_id": "luma:slot/intake",
+  "price_credits": 280,
+  "compatibility": {
+    "vehicle_ids": [
+      "luma:vehicle/veyr-nilo"
+    ],
+    "drivetrains": [
+      "fwd"
+    ]
+  },
+  "installation_requirements": [
+    "Factory engine bay and air sensor mounting."
+  ],
+  "dependencies": [],
+  "conflicts": [
+    "luma:part/nilo-stock-intake"
+  ],
+  "physical_properties": {
+    "mass_kg": 1.8
+  },
+  "effects": [
+    {
+      "target": "engine.torque_curve",
+      "operation": "multiply",
+      "value": 1.025
+    }
+  ],
+  "tuning_parameters": [],
+  "asset_ids": [
+    "luma:asset/serein-intake"
+  ]
+}

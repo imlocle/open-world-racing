@@ -1,0 +1,320 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Illustrative city definition",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "city"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:city/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "maxLength": 32
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "$ref": "#/definitions/metadata"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:package/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    },
+    "game_versions": {
+      "$ref": "#/definitions/range"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:package/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "versions": {
+            "$ref": "#/definitions/range"
+          },
+          "optional": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "package_id",
+          "versions",
+          "optional"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 64
+    },
+    "geography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "origin_description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "bounds_x_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -100000,
+            "maximum": 100000
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "bounds_z_m": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -100000,
+            "maximum": 100000
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "inspirations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "region_label",
+        "origin_description",
+        "bounds_x_m",
+        "bounds_z_m",
+        "inspirations"
+      ]
+    },
+    "districts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:district/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "road_graph_asset_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:asset/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "garage_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*:garage/[a-z][a-z0-9-]*$",
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "spawn_anchor_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*:spawn/[a-z][a-z0-9-]*$",
+              "maxLength": 100
+            },
+            "minItems": 1,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "road_graph_asset_id",
+          "garage_ids",
+          "spawn_anchor_ids"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "asset_entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*:asset/[a-z][a-z0-9-]*$",
+            "maxLength": 100
+          },
+          "relative_path": {
+            "type": "string",
+            "maxLength": 180,
+            "pattern": "^(?:[a-z0-9][a-z0-9_-]*/)*[a-z0-9][a-z0-9_-]*\\.[a-z0-9]+$"
+          },
+          "metadata": {
+            "$ref": "#/definitions/metadata"
+          }
+        },
+        "required": [
+          "id",
+          "relative_path",
+          "metadata"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "definition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*:[a-z][a-z0-9-]*/[a-z][a-z0-9-]*$",
+        "maxLength": 100
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "entry_spawn_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*:spawn/[a-z][a-z0-9-]*$",
+      "maxLength": 100
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "illustrative",
+    "metadata",
+    "package_id",
+    "game_versions",
+    "dependencies",
+    "geography",
+    "districts",
+    "asset_entries",
+    "definition_ids",
+    "entry_spawn_id"
+  ],
+  "definitions": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "license_status": {
+          "enum": [
+            "pending",
+            "declared"
+          ]
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "author",
+        "provenance",
+        "license_status",
+        "attribution"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "license_status": {
+                "const": "declared"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "license_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "license_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_inclusive": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "maxLength": 32
+        },
+        "max_exclusive": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "maxLength": 32
+        }
+      },
+      "required": [
+        "min_inclusive",
+        "max_exclusive"
+      ]
+    }
+  }
+}

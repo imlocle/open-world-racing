@@ -1,0 +1,7 @@
+# Content validation
+
+1. Identify a package under an approved root and establish limits for compressed and expanded bytes, file count, nesting, JSON length, geometry, texture pixels and audio duration. Prefer directories for the first installer. Any archive pipeline must enforce bounds during extraction.
+2. Parse declarative files with finite numbers, duplicate-field handling and explicit type/enum checks. Reject traversal, absolute paths, remote URIs, symlinks and case-colliding names. Canonicalize and check containment. Avoid object deserialization and engine resource loading for untrusted manifest data.
+3. Validate shapes, schema versions, ownership, dependencies, ID uniqueness, eligibility, incompatible parts, monotone curves, bounds and resource references. Allowlisted assets still need decoder limits and feature checks. Reject embedded scripts, scenes, native code, arbitrary external references and unsupported asset extensions.
+4. Check budgets, author and attribution for official intake. Stage loads atomically, emit file/field diagnostics, and quarantine or reject invalid packages. Enabling and removing optional content happens at a safe boundary. Never overwrite core or another package.
+5. Confirm save-impact recovery and keep old state when references go missing. Verify with [content tests](../testing/content-test-plan.md) and [modding policy](../community/modding.md).

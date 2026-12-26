@@ -1,0 +1,13 @@
+# Engine evaluation
+
+Research snapshot 2026-12-26. Confidence describes published capability. Project measurements are pending.
+
+| Question | Finding and confidence | Primary source |
+| --- | --- | --- |
+| Version and ARM | High. Godot 4.8-stable was released 2026-12-10 and has a macOS arm64 editor. Use it as the evaluation baseline; pin a version after the spike. | [Release](https://godotengine.org/download/archive/4.8-stable/), [macOS downloads](https://godotengine.org/download/macos/) |
+| Renderer | High for options. Forward+ and Mobile can use Metal on Apple Silicon. MoltenVK is another path; Compatibility uses OpenGL. Compare Mobile and Forward+ at equal content/settings, then test Compatibility as an alternate baseline with its reduced rendering feature set. | [Rendering architecture, 4.7](https://docs.godotengine.org/en/4.7/engine_details/architecture/internal_rendering_architecture.html), [stable requirements](https://docs.godotengine.org/en/stable/about/system_requirements.html) |
+| 3D mechanics | High. Jolt is default for new 4.6+ projects. VehicleBody3D documents known issues and recommends custom integration for advanced behavior. | [Jolt integration, 4.6](https://docs.godotengine.org/en/4.6/tutorials/physics/using_jolt_physics.html), [VehicleBody3D, 4.8](https://docs.godotengine.org/en/4.8/classes/class_vehiclebody3d.html) |
+| Native code | High for API, unverified for project. GDExtension and godot-cpp can expose native classes without recompiling engine exports. Match API version, build architecture and precision. Test arm64 dylib loading in editor and export before opting in. | [godot-cpp, 4.8](https://docs.godotengine.org/en/4.8/tutorials/scripting/cpp/about_godot_cpp.html) |
+| Distribution | High for standard templates. macOS templates produce Universal 2 bundles. Any native library must match the architecture run by the user. Test signing, install and offline first run. | [macOS export, stable](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html) |
+
+Evaluate Godot first because the proposed team workflow has GDScript for gameplay, optional native modules, and a single local scene toolchain. An independent C++ stack would provide deeper low-level control and require more tooling and integration. A managed commercial engine adds licensing and distribution questions. Reassess the engine if necessary controls cannot be bridged safely, physics measurements miss required behavior, or equivalent rendering content exceeds target budgets. See [Phase 0](../planning/phase-0-feasibility.md) and [G29](g29-feasibility.md).

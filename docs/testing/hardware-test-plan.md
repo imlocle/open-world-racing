@@ -1,0 +1,15 @@
+# G29 and macOS hardware test plan
+
+Status: Unverified. Run on M2 MacBook Air, 16 GB memory, with stable Godot candidate and an authorized test environment. Record date, macOS build, Godot version, native SDK/version, firmware if available, connection and wheel mode. Securely mount the wheel before powered testing, keep its movement area clear and make power removal accessible. Start with passive/zero output. Use low caps, short effects and immediate stop access for an approved active-output test.
+
+| Step | Procedure and evidence | Pass criteria |
+| --- | --- | --- |
+| 1. USB | Check macOS System Information USB tree before/after plugging in; capture redacted vendor/product and mode. Repeat through the intended USB adapter. | Stable enumeration across three reconnects. |
+| 2. OS controls | On supported devices acquire Game Controller wheel access. Sweep all axes, hold every pedal combination, test steering concurrently, buttons/paddles and each optional gear with neutral. Record min/center/max, jitter, event rate and missing elements. Release on exit. | Separate channels remain monotonic and independently observable; document optional gaps. |
+| 3. Godot | Repeat raw Godot axis/button enumeration and normalized mapping in editor and exported arm64 build. Check calibration reload and focus/disconnect behavior; record source and event timestamps. | Required input set passes in export without stuck values or axis aliasing. |
+| 4. Native gap analysis | Compare Apple Game Controller acquisition and read-only HID properties/inputs. Record permissions, exclusive ownership conflicts, SDK and packaged behavior, and limitations. | Every missing required axis is independently recoverable with a supported and distributable approach, or gap is recorded. |
+| 5. Torque API | Confirm API and advertised capabilities before output. Separate passive device centering from explicitly commanded finite, low-gain signed effects. Record visible direction, stop timing, cap and response consistency. Trigger safe abort if behavior differs. | Distinct repeatable signed steering torque and supported bounded stop behavior. |
+| 6. Integration | If warranted, repeat chosen adapter in a standalone export. Test zero init, enable, clamp, manual stop, focus loss, pause, sleep, disconnect, stale data, normal quit and abrupt process exit. Confirm expiry and no torque after replug until re-armed. | All paths cease torque within a declared, measured safety deadline. Keep capability disabled on any failure. |
+| 7. Closeout | Attach sanitized traces, expected versus observed results, reproducible failures and compatibility matrix. Run keyboard and DualSense checks including active-source switching. | Label each input and FFB capability independently and record fallback and owner decision. |
+
+Record direct and adapter USB paths, relevant mode switch positions, power and optional shifter presence. Retest after OS/engine upgrades. See [force output policy](../hardware/force-feedback.md) and [feasibility branches](../research/g29-feasibility.md).
